@@ -553,3 +553,31 @@ class SHAMPlanner:
             weekly_summary={},
             adherence_prediction=0.0
         )
+
+
+def generate_habit_plan(
+    user_id: UUID,
+    health_goals: List[str],
+    available_time_minutes: int,
+    preferences: Dict
+) -> HabitOutput:
+    """
+    Generate a habit and activity plan.
+
+    Args:
+        user_id: User identifier
+        health_goals: Target health goals
+        available_time_minutes: Daily available time
+        preferences: User preferences
+
+    Returns:
+        Activity plan
+    """
+    planner = SHAMPlanner()
+    input_data = HabitInput(
+        user_id=user_id,
+        health_goals=health_goals,
+        available_time_minutes=available_time_minutes,
+        preferences=preferences
+    )
+    return planner.generate_plan(input_data)

@@ -709,7 +709,9 @@ class WearableData(Base):
     metric_type = Column(String(50), nullable=False)  # heart_rate, hrv, sleep, steps, etc.
     value = Column(Float)
     unit = Column(String(20))
-    metadata = Column(JSON)  # Additional context
+    # "metadata" is reserved on SQLAlchemy models, so only the attribute is renamed.
+    # The database column is still called metadata.
+    extra_metadata = Column("metadata", JSON)  # Additional context
 
     created_at = Column(DateTime, server_default=func.now())
 

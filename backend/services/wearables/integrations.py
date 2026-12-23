@@ -42,6 +42,8 @@ class DataType(str, Enum):
     SPO2 = "spo2"
     RESPIRATORY_RATE = "respiratory_rate"
     BODY_TEMPERATURE = "body_temperature"
+    STRAIN = "strain"
+    RECOVERY = "recovery"
 
 
 class WearableConnection(BaseModel):

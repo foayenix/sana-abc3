@@ -232,6 +232,10 @@ cd backend
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+
+# First run only: create the database tables (needs DATABASE_URL, see below)
+python -c "from database.connection import init_db; init_db()"
+
 uvicorn main:app --reload
 ```
 
