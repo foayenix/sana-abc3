@@ -119,7 +119,7 @@ class SanaTheme {
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: SanaColors.surface,
       elevation: 2,
       shape: RoundedRectangleBorder(

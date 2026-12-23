@@ -23,21 +23,16 @@ class ErrorTrackingService {
         );
         options.environment = Environment.environment;
         options.tracesSampleRate = 0.2;
-        options.profilesSampleRate = 0.2;
         options.attachScreenshot = true;
         options.attachViewHierarchy = true;
         options.sendDefaultPii = false;
 
         // Filter sensitive data
-        options.beforeSend = (event, {hint}) {
+        options.beforeSend = (event, hint) {
           // Remove sensitive data from breadcrumbs
-          if (event.breadcrumbs != null) {
-            event = event.copyWith(
-              breadcrumbs: event.breadcrumbs!
-                  .where((b) => !_containsSensitiveData(b.message))
-                  .toList(),
-            );
-          }
+          event.breadcrumbs = event.breadcrumbs
+              ?.where((b) => !_containsSensitiveData(b.message))
+              .toList();
           return event;
         };
       },

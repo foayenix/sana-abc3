@@ -3,7 +3,7 @@
 ## Quick Start
 
 ### Prerequisites
-- Flutter 3.2+ installed
+- Flutter 3.50 or newer (tested with 3.50.4)
 - Android Studio or Xcode (for emulators)
 - VSCode with Flutter extension
 
@@ -11,6 +11,10 @@
 
 ```bash
 cd client
+
+# First time only: the Android and iOS folders are not in this repository
+flutter create --platforms=android,ios .
+
 flutter pub get
 ```
 

@@ -239,6 +239,23 @@ python -c "from database.connection import init_db; init_db()"
 uvicorn main:app --reload
 ```
 
+### App Setup
+
+The apps are in `client/`, `admin/`, `frontend/` and `mobile/`. They need Flutter
+3.50 or newer (tested with 3.50.4).
+
+```bash
+cd client
+
+# First time only: these folders are not in this repository
+flutter create --platforms=android,ios .   # use --platforms=web for admin
+
+flutter pub get
+flutter run
+```
+
+`practitioner/` holds shared code only. It has no `main.dart` yet, so it does not run.
+
 ### Environment Variables
 
 Create `.env` file:

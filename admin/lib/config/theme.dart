@@ -256,8 +256,8 @@ class SanaTheme {
     );
   }
 
-  static CardTheme get _cardTheme {
-    return CardTheme(
+  static CardThemeData get _cardTheme {
+    return CardThemeData(
       elevation: 0,
       color: SanaColors.surface,
       surfaceTintColor: Colors.transparent,

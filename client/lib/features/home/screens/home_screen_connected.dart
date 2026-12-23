@@ -7,6 +7,7 @@ import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/health_provider.dart';
 import '../../../core/providers/session_provider.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/api/services/session_service.dart';
 import '../../../shared/widgets/health_score_widget.dart';
 
 /// Home screen connected to real data
